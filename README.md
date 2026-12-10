@@ -26,12 +26,12 @@
 
 ## 🎯 Business Questions
 
-| #   | Question                                                                    | Method                                             |
-| --- | --------------------------------------------------------------------------- | -------------------------------------------------- |
-| 1   | How do viewers feel about trending videos, and how do they express it?      | VADER sentiment analysis, emoji frequency analysis |
-| 2   | Which categories capture the most attention, and which engage viewers best? | Engagement-rate metric, treemap, box plot          |
-| 3   | How do countries differ in engagement and in what trends?                   | Multi-country comparison, category-mix heatmap     |
-| 4   | Do videos with more positive comments also earn higher engagement?          | Join of comments to videos, Spearman correlation   |
+| #   | Question                                                                    | Method                                                                            |
+| --- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| 1   | How do viewers feel about trending videos, and how do they express it?      | VADER sentiment analysis, emoji frequency analysis                                |
+| 2   | Which categories capture the most attention, and which engage viewers best? | Engagement-rate metric, treemap, box plot                                         |
+| 3   | How do countries differ in engagement and in what trends?                   | Multi-country comparison, category-mix heatmap                                    |
+| 4   | Do videos with more positive comments also earn higher engagement?          | Join of comments to videos (not answerable: no comments matched, see Limitations) |
 
 ## 🏗️ Data Architecture & Tech Stack
 
@@ -76,16 +76,16 @@ flowchart LR
 
 ### 1. Viewers are mostly positive, and they say it with emojis
 
-- **[XX]%** of the US comments are positive, **[XX]%** neutral and **[XX]%** negative.
-- The most-used emoji is **[emoji name]**, and laughter, love and approval symbols dominate the top 10.
+- **44.7%** of the US comments are positive, **35.2%** neutral and **20.2%** negative.
+- The most-used emoji is **😂 (face with tears of joy)**, and laughter, love and approval symbols dominate the top 10.
 
 ![Sentiment distribution](visuals/01_sentiment_distribution.png)
 ![Top emojis](visuals/02_top_emojis.png)
 
 ### 2. Reach and engagement are two different things
 
-- **[Category]** earns the largest share of views (**[XX]%**), but **[Category]** has the highest median engagement rate (**[XX]%**).
-- The rank correlation between views and engagement rate is **[+/-0.XX]**, so more views do not mean more engagement.
+- **Music** earns the largest share of views (**29%**), but **Howto & Style** has the highest median engagement rate (**6.3%**).
+- The rank correlation between views and engagement rate is **-0.14**, so more views do not mean more engagement.
 
 ![Trending momentum over time](visuals/03_trending_momentum.png)
 ![Reach vs engagement](visuals/04_reach_vs_engagement.png)
@@ -93,8 +93,8 @@ flowchart LR
 
 ### 3. Countries behave differently
 
-- Median engagement ranges from **[XX]%** in **[country]** to **[XX]%** in **[country]**, a gap of about **[X.X]x**.
-- **[Category]** is most prominent in **[country]** (**[XX]%** of its trending videos), while **[Category]** is most prominent in **[country]**.
+- Median engagement ranges from **0.9%** in **India** to **4.7%** in **Russia**, a gap of about **5.4x**.
+- **Entertainment** is most prominent in **India** (**46%** of its trending videos), while **People & Blogs** is most prominent in **Russia**.
 
 ![Engagement by country](visuals/07_engagement_by_country.png)
 ![Category mix by country](visuals/08_category_mix_by_country.png)
@@ -167,7 +167,7 @@ python -m notebook
 | Folder            | Contents                                                                              |
 | ----------------- | ------------------------------------------------------------------------------------- |
 | `data/processed/` | `youtube_sample.csv`, `youtube_sample.json`, `youtube_sample.sqlite` (table `videos`) |
-| `visuals/`        | The 10 chart images used in this README                                               |
+| `visuals/`        | The 8 chart images used in this README                                                |
 
 ## 🗂️ Repository Structure
 
@@ -208,5 +208,4 @@ youtube-data-analytics/
 ## 👤 Author
 
 **Md. Ualiur Rahman Rahat**, aspiring data analyst based in Dhaka, Bangladesh.
-
-[GitHub](https://github.com/ualiurrahat) | [LinkedIn](https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME)
+[GitHub](https://github.com/ualiurrahat) | [LinkedIn](https://www.linkedin.com/in/ualiurrahat/)
