@@ -12,7 +12,7 @@
 
 </div>
 
-![Category attention share vs engagement](visuals/05_category_treemap.png)
+![Executive dashboard: sentiment, engagement and category mix across 10 countries](visuals/dashboard.png)
 
 ## 📌 Executive Summary
 
@@ -74,7 +74,7 @@ flowchart LR
 
 > The numbers below come from running the notebook on the full dataset.
 
-### 1. Viewers are mostly positive, and they say it with emojis
+### 1. Positive comments lead, and viewers say it with emojis
 
 - **44.7%** of the US comments are positive, **35.2%** neutral and **20.2%** negative.
 - The most-used emoji is **😂 (face with tears of joy)**, and laughter, love and approval symbols dominate the top 10.
@@ -87,6 +87,7 @@ flowchart LR
 - **Music** earns the largest share of views (**29%**), but **Howto & Style** has the highest median engagement rate (**6.3%**).
 - The rank correlation between views and engagement rate is **-0.14**, so more views do not mean more engagement.
 
+![Attention share vs engagement by category](visuals/05_category_treemap.png)
 ![Trending momentum over time](visuals/03_trending_momentum.png)
 ![Reach vs engagement](visuals/04_reach_vs_engagement.png)
 ![Engagement spread by category](visuals/06_engagement_by_category.png)
@@ -112,7 +113,7 @@ This project started from a guided course. The parts below are my own additions 
 - **Per-video snapshots to avoid double-counting.** Views, likes and comments are running totals, so a video that trends for five days would be counted five times. I keep each video's highest-view day, so every metric comes from one moment.
 - **Honest engagement metric.** Videos with ratings or comments switched off show zero likes or comments for reasons unrelated to the audience. I excluded them from engagement while keeping them in reach.
 - **10-country comparison.** I added a `country` column when loading the files, which makes country-level engagement and category-mix analysis possible.
-
+- **One-page executive dashboard.** The notebook builds a dashboard image and a web page in which every number is computed from the analysis variables, so the summary cannot drift from the results.
 - **Data-quality logging.** Every cleaning step reports how many rows it changed, and unmapped categories are flagged instead of silently dropped.
 - **Reproducible and accessible.** Fixed random seeds, relative paths, a colour-blind-safe palette and charts saved automatically for this README.
 - **Multi-format export.** A seeded sample is saved as CSV, JSON and a SQLite database, and read back with a SQL query.
@@ -167,7 +168,7 @@ python -m notebook
 | Folder            | Contents                                                                              |
 | ----------------- | ------------------------------------------------------------------------------------- |
 | `data/processed/` | `youtube_sample.csv`, `youtube_sample.json`, `youtube_sample.sqlite` (table `videos`) |
-| `visuals/`        | The 8 chart images used in this README                                                |
+| `visuals/`        | The 8 chart images used in this README, plus `dashboard.png` and `dashboard.html`     |
 
 ## 🗂️ Repository Structure
 
@@ -178,7 +179,7 @@ youtube-data-analytics/
 ├── data/
 │   ├── raw/                       # Kaggle files (not in the repo, see setup)
 │   └── processed/                 # cleaned sample exports
-├── visuals/                       # saved charts
+├── visuals/                       # saved charts and the executive dashboard
 ├── LICENSE
 └── README.md
 ```
